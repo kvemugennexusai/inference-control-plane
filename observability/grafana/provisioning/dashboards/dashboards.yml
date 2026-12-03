@@ -1,0 +1,7 @@
+apiVersion: 1
+providers:
+  - name: icp
+    folder: Inference Control Plane
+    type: file
+    options:
+      path: /var/lib/grafana/dashboards

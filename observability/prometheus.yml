@@ -1,0 +1,15 @@
+global:
+  scrape_interval: 5s
+
+scrape_configs:
+  - job_name: gateway
+    static_configs:
+      - targets: ["host.docker.internal:8000"]
+
+  # Replace 100.x.y.z with the Lambda instance's Tailscale IP (tailscale ip -4).
+  - job_name: vllm
+    static_configs:
+      - targets: ["100.x.y.z:8001"]
+        labels: {pod: worker-0}
+      - targets: ["100.x.y.z:8002"]
+        labels: {pod: worker-1}
